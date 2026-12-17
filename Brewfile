@@ -1,0 +1,10 @@
+# macOS tools and Ghostty's configured font. Homebrew resolves current versions.
+brew "neovim"
+brew "vim"
+brew "tmux"
+brew "git"
+brew "ripgrep"
+brew "node"
+brew "stylua"
+cask "ghostty"
+cask "font-jetbrains-mono-nerd-font"

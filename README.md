@@ -12,6 +12,10 @@ all of them are my own, but most are).
 | Path | What it is | Installed to |
 |---|---|---|
 | `nvim/` | NvChad config (starter + my customizations) | `~/.config/nvim` |
+| `ghostty/config` | Active Ghostty config | `~/.config/ghostty/config` |
+| `vim/active.vimrc` | Active Vim config, pinned vim-plug plugins | `~/.vimrc` |
+| `shell/` | Optional portable Zsh setup | `~/.zshrc`, `~/.zprofile` |
+| `tmux/vendor/tmux.conf` | Pinned oh-my-tmux base | `~/.tmux.conf` |
 | `tmux/tmux.conf.local` | My oh-my-tmux customizations | `~/.tmux.conf.local` |
 | `claude/skills/dev-env-setup/` | Claude Code skill that sets all of this up on a new machine | `~/.claude/skills/dev-env-setup` |
 
@@ -23,40 +27,60 @@ copied by hand when needed. They're [described below](#the-collection).
 
 ## Quick setup
 
-The easiest way: install the Claude Code skill and ask Claude to do the rest.
-It handles Linux without root, macOS, existing configs, and checks that
-everything works:
+On the other machine, clone (or pull) this repository, then run:
 
 ```sh
 git clone git@github.com:walidabualafia/dotfiles.git ~/dotfiles
-mkdir -p ~/.claude/skills && ln -s ~/dotfiles/claude/skills/dev-env-setup ~/.claude/skills/
+cd ~/dotfiles
+# On macOS, with Homebrew already installed:
+brew bundle --file=Brewfile
+./scripts/install.sh
+./scripts/restore-plugins.sh
 ```
-Then in Claude Code: *"set up my dev environment"* (or `/dev-env-setup`).
 
-Besides linking these configs, the skill also covers installing Neovim and
-tmux without root, the `~/.local/apps` PATH setup and `copy` helper for
-`.bashrc`, and macOS differences.
+Use `./scripts/install.sh --shell` to also install the portable Zsh prompt,
+colors, aliases and Grizzlies banner. Existing files/directories are renamed
+in place with a `.backup-<timestamp>-<pid>` suffix before linking. Re-running
+is safe. Keep the checkout in place: installed configs are symlinks into it.
+After future `git pull` operations, run the plugin restore script again.
 
-### Manual setup
+Private database aliases and the local certificate path are deliberately
+excluded. Put machine-specific settings in `~/.zshrc.local` or
+`~/.zprofile.local`; these files are not installed or overwritten. If opting
+into the shell setup on this Mac, transfer the needed private settings from
+the backed-up `.zshrc` into `.zshrc.local`.
 
-Requirements: Neovim ≥ 0.11, tmux ≥ 3.2, git, curl, ripgrep, a C compiler,
-and a [Nerd Font](https://www.nerdfonts.com/) in your local terminal.
+The installer honors `XDG_CONFIG_HOME` for Neovim and Ghostty. On macOS,
+Ghostty can also read `~/Library/Application Support/com.mitchellh.ghostty/`;
+check that directory for conflicting settings on the target machine (the
+local `config.ghostty` was empty).
 
-Back up any existing `~/.config/nvim` and `~/.tmux.conf.local` first.
+For Linux, install Neovim ≥ 0.11, Vim, tmux ≥ 3.2, Git, curl, ripgrep,
+a C compiler, Node.js and StyLua with your package manager first. Install
+Ghostty and JetBrainsMono Nerd Font on the graphical machine. The captured
+Ghostty config includes macOS settings and Command-key bindings; adapt those
+on non-macOS hosts. Its shell command expects `/bin/zsh`.
 
-```sh
-git clone git@github.com:walidabualafia/dotfiles.git ~/dotfiles
+### Reproducibility
 
-# Neovim
-ln -s ~/dotfiles/nvim ~/.config/nvim
-nvim --headless "+Lazy! restore" +qa                                # pinned plugin versions
-nvim --headless +'lua require("base46").load_all_highlights()' +qa  # build theme cache
+- Neovim uses the existing `nvim/lazy-lock.json`; restore instead of updating.
+- Vim's active config pins all 14 plugins to their locally installed commits.
+  The installed vim-plug loader is included in `vim/autoload/plug.vim`.
+- oh-my-tmux is vendored at the locally installed commit, with its licenses,
+  so setup does not silently fetch a different version.
+- Ghostty's active config is copied verbatim, including Srcery, 28pt
+  JetBrainsMono Nerd Font, opacity and tmux shortcuts.
+- Application binaries are not pinned by Homebrew. The source Mac reported
+  Neovim 0.12.5, tmux 3.7c and Ghostty 1.4.0. Identical settings do not guarantee
+  identical rendering across operating systems or application versions.
 
-# tmux (oh-my-tmux from upstream + my local overrides)
-git clone https://github.com/gpakosz/.tmux.git ~/.tmux
-ln -s -f .tmux/.tmux.conf ~/.tmux.conf
-ln -s ~/dotfiles/tmux/tmux.conf.local ~/.tmux.conf.local
-```
+Language servers and external formatters are separate dependencies. The
+Neovim config enables HTML/CSS servers and StyLua; install HTML/CSS servers
+with `:Mason` as needed. Vim's filetype formatting requires the corresponding
+formatters (for example `autopep8`, `clang-format` and `gofmt`) on PATH.
+
+The existing Claude setup skill remains available in
+`claude/skills/dev-env-setup/` for additional HPC/Linux setup guidance.
 
 ## Customizations
 

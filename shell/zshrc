@@ -1,0 +1,58 @@
+# /Users/wabuala/.zshrc
+
+# ── Environment ───────────────────────────────────────────────────
+export PATH="$HOME/.local/bin:$PATH"
+
+# Fix unrecognizable terminal
+[[ "$TERM_PROGRAM" == "ghostty" ]] && export TERM=xterm-256color
+
+# ── Prompt ────────────────────────────────────────────────────────
+setopt PROMPT_SUBST
+YELLOW='%F{yellow}'
+CYAN='%F{cyan}'
+GREEN='%F{green}'
+RESET='%f'
+PS1="[${YELLOW}%n${RESET}@${CYAN}%m${RESET}: ${YELLOW}%1~${RESET}]${GREEN}%#${RESET} "
+
+# ── Colors ────────────────────────────────────────────────────────
+export CLICOLOR=1
+export LSCOLORS=ExFxBxDxCxegedabagaced
+if [[ $OSTYPE == darwin* ]]; then
+  alias ls='ls -G'
+  alias ll='ls -lG'
+else
+  alias ls='ls --color=auto'
+  alias ll='ls -l --color=auto'
+fi
+
+# ── Aliases ───────────────────────────────────────────────────────
+alias python='python3'
+
+# ── Memphis Grizzlies banner ──────────────────────────────────────
+grizzlies() {
+  local Y=$'\033[1;38;5;33m'
+  local B=$'\033[1;38;5;214m'
+  local X=$'\033[0m'
+  printf '%s\n' \
+    "" \
+    "${B} ██████╗ ██████╗ ██╗███████╗███████╗██╗     ██╗███████╗███████╗${X}" \
+    "${B}██╔════╝ ██╔══██╗██║╚══███╔╝╚══███╔╝██║     ██║██╔════╝██╔════╝${X}" \
+    "${B}██║  ███╗██████╔╝██║  ███╔╝   ███╔╝ ██║     ██║█████╗  ███████╗${X}" \
+    "${B}██║   ██║██╔══██╗██║ ███╔╝   ███╔╝  ██║     ██║██╔══╝  ╚════██║${X}" \
+    "${B}╚██████╔╝██║  ██║██║███████╗███████╗███████╗██║███████╗███████║${X}" \
+    "${B} ╚═════╝ ╚═╝  ╚═╝╚═╝╚══════╝╚══════╝╚══════╝╚═╝╚══════╝╚══════╝${X}" \
+    "${Y}      ───────────────────────────────────────────────────${X}" \
+    "${Y}          G R I T   ·   G R I N D   ·   M E M P H I S${X}" \
+    ""
+}
+grizzlies
+
+# Optional tools and private machine settings.
+if command -v micromamba >/dev/null 2>&1; then
+  export MAMBA_ROOT_PREFIX="${MAMBA_ROOT_PREFIX:-$HOME/.local/share/mamba}"
+  eval "$(micromamba shell hook --shell zsh)"
+fi
+if command -v brew >/dev/null 2>&1; then
+  export PATH="$(brew --prefix)/opt/libpq/bin:$PATH"
+fi
+[[ -f ~/.zshrc.local ]] && source ~/.zshrc.local
