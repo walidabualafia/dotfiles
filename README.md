@@ -32,16 +32,30 @@ On the other machine, clone (or pull) this repository, then run:
 ```sh
 git clone git@github.com:walidabualafia/dotfiles.git ~/dotfiles
 cd ~/dotfiles
-# On macOS, with Homebrew already installed:
-brew bundle --file=Brewfile
 ./scripts/install.sh
 ./scripts/restore-plugins.sh
 ```
 
+On macOS, `install.sh` first installs the packages in `homebrew/Brewfile` with
+`brew bundle` (Homebrew must already be installed; without it this step is
+skipped with a note). Pass `--no-brew` to skip it. Elsewhere it is skipped.
+
 Use `./scripts/install.sh --shell` to also install the portable Zsh prompt,
 colors, aliases and Grizzlies banner. Existing files/directories are renamed
 in place with a `.backup-<timestamp>-<pid>` suffix before linking. Re-running
-is safe. Keep the checkout in place: installed configs are symlinks into it.
+is safe. Installed configs are symlinks into the checkout, so they break if
+you move it. After a move, repoint them from the new location:
+
+```sh
+./scripts/relink.sh --dry-run   # preview
+./scripts/relink.sh
+```
+
+This only repoints links that already go into a dotfiles checkout. It never
+replaces real files and installs nothing new. If the old location still holds
+another checkout, pass `--from <old-dir>`. The managed links are listed in
+`scripts/links.sh`, which both scripts read.
+
 After future `git pull` operations, run the plugin restore script again.
 
 Private database aliases and the local certificate path are deliberately

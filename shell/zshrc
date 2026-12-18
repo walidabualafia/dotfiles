@@ -6,13 +6,24 @@ export PATH="$HOME/.local/bin:$PATH"
 # Fix unrecognizable terminal
 [[ "$TERM_PROGRAM" == "ghostty" ]] && export TERM=xterm-256color
 
+# fzf setup
+source <(fzf --zsh)
+
+# zoxide setup
+eval "$(zoxide init zsh)"
+
+# ref setup
+source "$HOME/.references/ref.zsh"
+
 # ── Prompt ────────────────────────────────────────────────────────
-setopt PROMPT_SUBST
-YELLOW='%F{yellow}'
-CYAN='%F{cyan}'
-GREEN='%F{green}'
-RESET='%f'
-PS1="[${YELLOW}%n${RESET}@${CYAN}%m${RESET}: ${YELLOW}%1~${RESET}]${GREEN}%#${RESET} "
+#setopt PROMPT_SUBST
+#YELLOW='%F{yellow}'
+#CYAN='%F{cyan}'
+#GREEN='%F{green}'
+#RESET='%f'
+#PS1="[${YELLOW}%n${RESET}@${CYAN}%m${RESET}: ${YELLOW}%1~${RESET}]${GREEN}%#${RESET} "
+# Starship
+eval "$(starship init zsh)"
 
 # ── Colors ────────────────────────────────────────────────────────
 export CLICOLOR=1

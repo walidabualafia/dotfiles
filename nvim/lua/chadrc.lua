@@ -6,8 +6,8 @@
 local M = {}
 
 M.base46 = {
-	theme = "github_light",
-  theme_toggle = { "github_dark", "github_light" },
+	theme = "carbonfox",
+  theme_toggle = { "github_dark", "carbonfox" },
 
 	hl_override = {
 		Comment = { italic = true },
