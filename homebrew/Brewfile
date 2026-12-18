@@ -1,0 +1,62 @@
+# Author: walid
+# Modified: 12/18/26
+
+
+# Shell
+#
+# Command-line fuzzy finder written in Go
+brew "fzf"
+# Cross-shell prompt for astronauts
+brew "starship"
+# Shell extension to navigate your filesystem faster
+brew "zoxide"
+
+# CLI Utilities
+#
+# Clone of cat(1) with syntax highlighting and Git integration
+brew "bat"
+# Modern, maintained replacement for ls
+brew "eza"
+# Simple, fast and user-friendly alternative to find
+brew "fd"
+# Render markdown on the CLI
+brew "glow"
+# Lightweight and flexible command-line JSON processor
+brew "jq"
+# Search tool like grep and The Silver Searcher
+brew "ripgrep"
+# Process YAML, JSON, XML, CSV and properties documents from the CLI
+brew "yq"
+
+# Development
+#
+# GitHub command-line tool
+brew "gh"
+# Distributed revision control system
+brew "git"
+# Extremely fast Python package installer and resolver, written in Rust
+brew "uv"
+# Polyglot runtime manager (asdf rust clone)
+brew "mise"
+# Ambitious Vim-fork focused on extensibility and agility
+brew "neovim"
+# Open-source, cross-platform JavaScript runtime environment
+brew "node"
+# Opinionated Lua code formatter
+brew "stylua"
+# Terminal multiplexer
+brew "tmux"
+# Vi 'workalike' with many additional features
+brew "vim"
+
+# Fonts
+#
+# JetBrains Mono patched with Nerd Fonts developer icons
+cask "font-jetbrains-mono-nerd-font"
+
+# Applications 
+#
+# Terminal emulator that uses platform-native UI and GPU acceleration
+cask "ghostty"
+# Replacement for Docker Desktop
+cask "orbstack"
